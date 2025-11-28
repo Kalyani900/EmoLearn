@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoLearn - Interactive Authentication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .shape:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 15s; }
+        .shape:nth-child(2) { left: 20%; animation-delay: 2s; animation-duration: 18s; }
+        .shape:nth-child(3) { left: 60%; animation-delay: 4s; animation-duration: 12s; }
+        .shape:nth-child(4) { left: 80%; animation-delay: 6s; animation-duration: 25s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        /* Main Container */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* Header */
+        .auth-header {
+            text-align: center;
+            padding: 40px 40px 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Toggle Buttons */
+        .auth-toggle {
+            display: flex;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 25px;
+            padding: 5px;
+            margin-bottom: 30px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: #666;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Form Styles */
+        .auth-forms { padding: 0 40px 40px; }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        .form-group { margin-bottom: 25px; position: relative; }
+        .form-input { width: 100%; padding: 15px 20px; border: 2px solid rgba(102, 126, 234, 0.2); border-radius: 15px; font-size: 1rem; }
+        .submit-btn { width: 100%; padding: 15px; border: none; border-radius: 15px; font-size: 1.1rem; font-weight: 600; cursor: pointer; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .error-message { display: none; background: rgba(244, 67, 54, 0.1); border: 1px solid rgba(244, 67, 54, 0.3); color: #d32f2f; padding: 12px 15px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; }
+        .loading-spinner { display: none; width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top-color: white; animation: spin 1s linear infinite; margin-right: 10px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .success-message { display: none; text-align: center; padding: 40px; }
+
+        /* --- ADDED: STYLES FOR WELCOME ANIMATION --- */
+        .welcome-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .welcome-content {
+            text-align: center;
+            color: white;
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        .welcome-animation.visible {
+            display: flex;
+            opacity: 1;
+        }
+        .welcome-animation.visible .welcome-content {
+            animation: welcome-in 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .welcome-title {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        @keyframes welcome-in {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-animation" id="welcomeAnimation">
+        <div class="welcome-content">
+            <h1 class="welcome-title" id="welcomeTitle">Welcome!</h1>
+            <p class="welcome-subtitle">Redirecting to your dashboard...</p>
+        </div>
+    </div>
+
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape" style="font-size: 3rem;">📚</div>
+            <div class="shape" style="font-size: 2.5rem;">🎓</div>
+            <div class="shape" style="font-size: 3.5rem;">💡</div>
+            <div class="shape" style="font-size: 2rem;">🧠</div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">EmoLearn</div>
+                <p class="subtitle">Real-Time Emotion Detection & Learning Analytics</p>
+                <div class="auth-toggle">
+                    <button class="toggle-btn active" onclick="showForm('loginForm')">Sign In</button>
+                    <button class="toggle-btn" onclick="showForm('signupForm')">Sign Up</button>
+                </div>
+            </div>
+
+            <div class="auth-forms">
+                <form class="auth-form active" id="loginForm">
+                    <div class="error-message" id="loginError"></div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="form-input" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span class="loading-spinner"></span>
+                        <span class="btn-text">Sign In</span>
+                    </button>
+                </form>
+
+                <form class="auth-form" id="signupForm">
+                    <div class="error-message" id="signupError"></div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="signupName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" id="signupEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-input" id="userRole" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="form-input" id="signupPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span class="loading-spinner"></span>
+                        <span class="btn-text">Create Account</span>
+                    </button>
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    <div class="success-title">Welcome to EmoLearn!</div>
+                    <div class="success-subtitle">Your account has been created successfully.</div>
+                    <button class="continue-btn" id="continueBtn">
+                        Continue to Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:5000';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('signupForm').addEventListener('submit', handleSignup);
+            const continueBtn = document.getElementById('continueBtn');
+            if(continueBtn) {
+                continueBtn.addEventListener('click', () => {
+                    showForm('loginForm');
+                    document.getElementById('successMessage').style.display = 'none';
+                });
+            }
+        });
+
+        function showForm(formId) {
+            document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(formId).classList.add('active');
+            const targetButton = document.querySelector(`.toggle-btn[onclick*="${formId}"]`);
+            if(targetButton) targetButton.classList.add('active');
+        }
+
+        // UPDATED: This function now triggers the animation
+        async function handleLogin(e) {
+            e.preventDefault();
+            showLoading('loginForm');
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || 'Login failed');
+                }
+
+                // --- ADDED: TRIGGER WELCOME ANIMATION ---
+                const user = data.user;
+                localStorage.setItem('emolearn_user', JSON.stringify(user));
+                
+                const welcomeScreen = document.getElementById('welcomeAnimation');
+                const welcomeTitle = document.getElementById('welcomeTitle');
+                
+                if (user && user.name) {
+                    welcomeTitle.textContent = `Welcome, ${user.name}!`;
+                } else {
+                    welcomeTitle.textContent = `Welcome!`;
+                }
+
+                welcomeScreen.classList.add('visible');
+
+                // Wait for animation to play, then redirect
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2500); // 2.5 seconds delay
+
+            } catch (error) {
+                showError('loginError', error.message);
+                hideLoading('loginForm');
+            }
+        }
+
+        async function handleSignup(e) {
+            e.preventDefault();
+            showLoading('signupForm');
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const role = document.getElementById('userRole').value;
+            const password = document.getElementById('signupPassword').value;
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, role, password }),
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || 'Registration failed');
+                }
+                
+                document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('signupForm').reset();
+            } catch (error) {
+                showError('signupError', error.message);
+            } finally {
+                hideLoading('signupForm');
+            }
+        }
+        
+        function showLoading(formId) {
+            const btn = document.querySelector(`#${formId} .submit-btn`);
+            btn.disabled = true;
+            const spinner = btn.querySelector('.loading-spinner');
+            if(spinner) spinner.style.display = 'inline-block';
+            const btnText = btn.querySelector('.btn-text');
+            if(btnText) btnText.textContent = 'Please wait...';
+        }
+
+        function hideLoading(formId) {
+            const btn = document.querySelector(`#${formId} .submit-btn`);
+            btn.disabled = false;
+            const spinner = btn.querySelector('.loading-spinner');
+            if(spinner) spinner.style.display = 'none';
+            const btnText = btn.querySelector('.btn-text');
+            if(btnText) btnText.textContent = formId === 'loginForm' ? 'Sign In' : 'Create Account';
+        }
+
+        function showError(errorId, message) {
+            const errorDiv = document.getElementById(errorId);
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => { errorDiv.style.display = 'none'; }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Emotion Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initializeStudentDashboard()">
+
+    <div class="header">
+        <h2>🎓 Student Dashboard</h2>
+    </div>
+
+    <div class="camera-section">
+        <h3>Live Emotion Detection</h3>
+
+        <div class="video-container">
+            <video id="studentVideo" autoplay></video>
+            <div class="emotion-overlay" id="currentEmotion">Emotion: Detecting...</div>
+        </div>
+
+        <button class="report-btn" onclick="showStudentReport()">Show My Report</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="student.js"></script>
+
+</body>
+</html>

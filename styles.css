@@ -1,0 +1,484 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #f0f2f5;
+  color: #1c1e21;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header, .header-full-width {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 15px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.user-info h3 {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.logout-btn {
+  padding: 8px 18px;
+  border: none;
+  background-color: #f02849;
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.logout-btn:hover {
+  background-color: #d0203c;
+}
+
+/* --- Student Interface --- */
+.student-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    grid-template-areas: 
+        "header header"
+        "camera chatbot";
+}
+.header-full-width {
+    grid-area: header;
+}
+.camera-section {
+    grid-area: camera;
+}
+.chatbot-container {
+    grid-area: chatbot;
+}
+
+.camera-section {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+.camera-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 20px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+#studentVideo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.emotion-overlay {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+}
+
+.student-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.action-button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.confused-btn {
+    background-color: #ffa502;
+    color: white;
+}
+.confused-btn:hover {
+    background-color: #e69502;
+}
+.confused-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+.history-btn {
+    background-color: #667eea;
+    color: white;
+}
+.history-btn:hover {
+    background-color: #5a6edf;
+}
+
+/* --- AI Chatbot Styles --- */
+.chatbot-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Make it fill grid area */
+}
+.chatbot-header {
+    padding: 15px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #333;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: center;
+}
+.chatbot-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.message {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 80%;
+    line-height: 1.4;
+}
+.message.user {
+    background-color: #667eea;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+.message.bot {
+    background-color: #f0f2f5;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+.chatbot-input-form {
+    display: flex;
+    border-top: 1px solid #e0e0e0;
+    padding: 10px;
+}
+#chatbotInput {
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 20px;
+    outline: none;
+    margin-right: 10px;
+}
+.chatbot-input-form button {
+    border: none;
+    background: #667eea;
+    color: white;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* --- Teacher Interface --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: center;
+}
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #667eea;
+}
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+.student-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.student-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 5px solid #ccc;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.student-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.student-card .name { font-weight: 600; }
+.student-card .metric { font-size: 0.9em; color: #555; }
+.status-focused { border-left-color: #2ed573; }
+.status-confused { border-left-color: #ffa502; }
+.status-distracted { border-left-color: #ff4757; }
+.status-neutral { border-left-color: #747d8c; }
+
+.action-btn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #667eea;
+  background: #e7e9ff;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+
+.student-card.needs-help {
+    animation: pulse-border 1s infinite;
+}
+
+@keyframes pulse-border {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 165, 2, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 165, 2, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 165, 2, 0);
+    }
+}
+
+.suggestion-list ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+.suggestion-list li {
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.poll-controls .poll-button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    background-color: #e7e9ff;
+    color: #667eea;
+    font-weight: 600;
+    cursor: pointer;
+}
+.poll-controls .poll-button:hover {
+    background-color: #dbe0ff;
+}
+.poll-results {
+    margin-top: 20px;
+}
+.poll-result-bar {
+    display: flex;
+    height: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    margin: 10px 0;
+}
+.poll-result-bar .yes-bar {
+    background-color: #2ed573;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: 600;
+    transition: width 0.5s ease;
+}
+.poll-result-bar .no-bar {
+    background-color: #ff4757;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: 600;
+    transition: width 0.5s ease;
+}
+
+.poll-answers {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+.poll-answer-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.poll-answer-btn.yes { background-color: #2ed573; color: white; }
+.poll-answer-btn.no { background-color: #ff4757; color: white; }
+
+
+/* --- Modal Styles --- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  backdrop-filter: blur(5px);
+}
+.modal.hidden { display: none; }
+.modal:not(.hidden) { display: flex; }
+
+.modal-content {
+  background-color: #fefefe;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #888;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.modal-content ul {
+    list-style-type: none;
+    padding: 0;
+}
+.modal-content li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.close-btn {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+.close-btn:hover,
+.close-btn:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+.confidence-bar {
+  width: 100%;
+  height: 6px;
+  background: #eee;
+  border-radius: 4px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.confidence-bar .bar {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.5s ease;
+}
+.status-not_attentive {
+  border-left-color: #808080; /* Grey color */
+  background-color: #f5f5f5;
+}
+
+.status-not_attentive .metric::before {
+  content: "Not Attentive / No Face Detected";
+  color: #8B0000; /* Dark Red */
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+.student-card.needs-help .metric::before {
+  content: "Hand Raised / Confused";
+  color: #FF8C00; /* Dark Orange */
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
